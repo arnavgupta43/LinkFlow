@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkFlow — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <!-- Toast container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <div>
+          <h1 class="brand-name">LinkFlow</h1>
+          <span class="brand-sub">Text Expander</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="shortcut-count-badge" id="count-badge">0 shortcuts</span>
+        <div class="toggle-wrap">
+          <span class="toggle-label" id="toggle-label">Enabled</span>
+          <label class="toggle-switch" title="Enable / disable LinkFlow globally">
+            <input type="checkbox" id="global-toggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Add shortcut form -->
+    <section class="card">
+      <h2 class="section-title">Add Shortcut</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-trigger">Trigger</label>
+          <div class="input-prefix-wrap" id="trigger-wrap">
+            <span class="input-prefix">//+</span>
+            <input type="text" id="input-trigger" placeholder="gh" autocomplete="off" spellcheck="false" maxlength="40" />
+          </div>
+          <span class="field-error" id="error-trigger"></span>
+        </div>
+        <div class="form-group flex-1">
+          <label for="input-expansion">Expansion</label>
+          <input type="text" id="input-expansion" placeholder="https://github.com" autocomplete="off" spellcheck="false" />
+          <span class="field-error" id="error-expansion"></span>
+        </div>
+        <div class="form-group form-group--btn">
+          <label>&nbsp;</label>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="btn-clear-form" title="Clear form">✕</button>
+            <button class="btn btn-primary" id="btn-add">Add  <kbd>↵</kbd></button>
+          </div>
+        </div>
+      </div>
+      <div class="storage-warning hidden" id="storage-warning">
+        ⚠️ Storage is nearly full (approaching 4 MB). Consider removing unused shortcuts.
+      </div>
+    </section>
+
+    <!-- Shortcuts table -->
+    <section class="card">
+      <div class="table-header">
+        <h2 class="section-title">Shortcuts</h2>
+        <div class="table-actions">
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="search-input" placeholder="Filter shortcuts…" autocomplete="off" spellcheck="false" />
+          </div>
+          <button class="btn btn-secondary" id="btn-import" title="Import shortcuts from JSON">
+            ↑ Import
+          </button>
+          <button class="btn btn-secondary" id="btn-export" title="Export shortcuts to JSON">
+            ↓ Export
+          </button>
+          <input type="file" id="file-import" accept=".json" style="display:none" />
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon">⚡</div>
+        <p class="empty-title">No shortcuts yet</p>
+        <p class="empty-sub">Add your first shortcut above. Type <code>//+trigger</code> in any text field to expand it.</p>
+      </div>
+
+      <!-- No results state -->
+      <div class="empty-state hidden" id="no-results-state">
+        <div class="empty-icon">🔍</div>
+        <p class="empty-title">No matches</p>
+        <p class="empty-sub">Try a different search term.</p>
+      </div>
+
+      <div class="table-wrap" id="table-wrap">
+        <table class="shortcuts-table" id="shortcuts-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-col="trigger">
+                Trigger <span class="sort-icon" id="sort-trigger">↕</span>
+              </th>
+              <th class="sortable" data-col="expansion">
+                Expansion <span class="sort-icon" id="sort-expansion">↕</span>
+              </th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="shortcuts-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Test area -->
+    <section class="card">
+      <h2 class="section-title">Test Area</h2>
+      <p class="hint">
+        Type a shortcut here to test live expansion — e.g. <code>//+gh</code> then press <kbd>Space</kbd> or <kbd>Enter</kbd>
+      </p>
+      <textarea id="test-area" rows="3" placeholder="Start typing //+gh …" spellcheck="false"></textarea>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <span>LinkFlow v1.0.0 — Privacy-first, open source</span>
+      <a href="https://github.com/arnavkumargupta777/linkFlow" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
+    </footer>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkFlow</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">LinkFlow</span>
+      </div>
+      <label class="toggle-switch" title="Enable / disable LinkFlow">
+        <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="status-row">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="status-text">Enabled</span>
+    </div>
+
+    <div class="shortcut-count" id="shortcut-count">— shortcuts active</div>
+
+    <div class="divider"></div>
+
+    <button class="settings-link" id="btn-settings">
+      <span>⚙</span>
+      Open Settings
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
